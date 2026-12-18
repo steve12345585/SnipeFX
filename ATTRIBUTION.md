@@ -124,7 +124,7 @@ configuration from these Apache-2.0 projects:
 
 ## First-party brand marks
 
-The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team. They are not open source and are not
+The Snipe name, wordmark and logos are trademarks of the Snipe team. They are not open source and are not
 covered by the project licence; they may be used only unmodified and only as part of this repository and EffectCraft,
 under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt). Forks and modified versions must remove them
 (AGENTS.md §1.8).

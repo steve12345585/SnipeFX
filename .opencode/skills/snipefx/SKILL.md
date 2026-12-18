@@ -1,11 +1,11 @@
 ---
-name: effectcraft
-description: Create and edit EffectCraft compositions, animate layer properties, and preview or export projects using the EffectCraft MCP server or effectcraft-cli.
+name: snipefx
+description: Create and edit SnipeFX compositions, animate layer properties, and preview or export projects using the SnipeFX MCP server or snipefx-cli.
 ---
 
-# EffectCraft
+# SnipeFX
 
-Use the EffectCraft MCP tools for an interactive project and `effectcraft-cli` for one-shot operations. Read [setup, export and verification guidance](references/workflow.md) when connecting a server, using the desktop on Wayland or exchanging Lottie files.
+Use the SnipeFX MCP tools for an interactive project and `snipefx-cli` for one-shot operations. Read [setup, export and verification guidance](references/workflow.md) when connecting a server, using the desktop on Wayland or exchanging Lottie files.
 
 1. Start with `get_project` and `get_comp`. Keep the returned item and layer IDs. Names can repeat, and layer indices change as layers are inserted or reordered.
 2. Discover only the commands you need with `list_commands` and a filter. Use `describe_command` for the installed version's parameter schema and enabled state.

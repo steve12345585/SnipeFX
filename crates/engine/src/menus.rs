@@ -1317,6 +1317,7 @@ Help
   Reveal Logging File | help.revealLogFile
   ---
   Join the Snipe Discord... | help.discord
+  Support Forums... | help.forum
   Provide Feedback... | help.reportIssue
   ---
   Snipe Website | help.website

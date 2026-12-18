@@ -3,6 +3,8 @@
 
 pub const APP_NAME: &str = "SnipeFX";
 pub const DISCORD: &str = "https://discord.gg/vs3eh5YhX";
+/// The Snipe support forums (General Discussion board; SnipeFX has no dedicated board yet).
+pub const FORUM: &str = "https://snipesearch.proboards.com/board/1/general-discussion";
 pub const WEBSITE: &str = "https://github.com/steve12345585/snipefx";
 pub const APP_PAGE: &str = "https://github.com/steve12345585/snipefx";
 pub const GITHUB: &str = "https://github.com/steve12345585/snipefx";
