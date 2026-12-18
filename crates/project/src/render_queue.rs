@@ -8,7 +8,7 @@
 //! (`[#####]`) that becomes the zero-padded frame number. A relative result is resolved against the
 //! project's folder (or the working directory for unsaved projects).
 
-use effectcraft_time::{FrameRate, Tick};
+use snipefx_time::{FrameRate, Tick};
 use serde::{Deserialize, Serialize};
 
 use crate::{Comp, ItemId};
@@ -676,7 +676,7 @@ impl OutputFormat {
 }
 
 /// Project file extensions: never a render's output.
-const PROJECT_EXTENSIONS: [&str; 2] = ["ecproj", "ecprojx"];
+const PROJECT_EXTENSIONS: [&str; 3] = ["snipefx", "ecproj", "ecprojx"];
 
 /// An output `path` without the project extensions a save dialog filtered to projects appended
 /// to it (`Comp 1.mov.ecproj` → `Comp 1.mov`, #293).
@@ -1249,7 +1249,7 @@ pub struct OutputModule {
     /// WebM Opus audio bitrate (stereo total), kbit/s.
     pub opus_bitrate_kbps: u32,
     pub opus_application: OpusApplication,
-    /// Include Project Link: kept for parity; EffectCraft's writers have no place to store a
+    /// Include Project Link: kept for parity; SnipeFX's writers have no place to store a
     /// link back to the project, so it changes nothing in the file.
     pub include_project_link: bool,
 }

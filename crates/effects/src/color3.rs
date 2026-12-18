@@ -2,9 +2,9 @@
 //! PS Arbitrary Map and Color Grading (Basic Correction, Creative, Curves, Color Wheels,
 //! Vignette).
 
-use effectcraft_color::{hsl_to_rgb, luminance, rgb_to_hsl};
-use effectcraft_keyframe::Value;
-use effectcraft_project::ParamUi;
+use snipefx_color::{hsl_to_rgb, luminance, rgb_to_hsl};
+use snipefx_keyframe::Value;
+use snipefx_project::ParamUi;
 use rayon::prelude::*;
 
 use crate::color_fx::spec;
@@ -868,7 +868,7 @@ pub fn specs() -> Vec<EffectSpec> {
 mod tests {
     use super::*;
     use crate::{EffectEnv, run_fx};
-    use effectcraft_raster::Image;
+    use snipefx_raster::Image;
 
     fn ramp() -> Image {
         let mut img = Image::new(16, 8);

@@ -1,18 +1,18 @@
 ---
-title: EffectCraft
-description: EffectCraft is a free, open-source app for motion graphics and visual effects, an alternative to Adobe After Effects.
+title: SnipeFX
+description: SnipeFX is a free, open-source app for motion graphics and visual effects, an alternative to Adobe After Effects.
 verified: 0.9.2
 ---
 
-EffectCraft is a free, open-source app for animated titles, motion graphics and compositing. It is an alternative to Adobe After Effects.
+SnipeFX is a free, open-source app for animated titles, motion graphics and compositing. It is an alternative to Adobe After Effects.
 
 You build a composition from layers (solids, shapes, text, footage, other compositions), animate their properties with keyframes, add effects and render the result. The panels and shortcuts follow After Effects: Project, Composition, Timeline, Effect Controls, Effects & Presets and the Render Queue. It runs on macOS, Windows and Linux, and in the browser.
 
-EffectCraft is young and in alpha. It cannot open After Effects projects (`.aep`), and some things still behave differently from After Effects. See [Can EffectCraft open After Effects projects?](faq/after-effects-projects.md).
+SnipeFX is young and in alpha. It cannot open After Effects projects (`.aep`), and some things still behave differently from After Effects. See [Can SnipeFX open After Effects projects?](faq/after-effects-projects.md).
 
 ## Start here
 
-- [Install EffectCraft](getting-started/install.md)
+- [Install SnipeFX](getting-started/install.md)
 - [Make your first composition](guides/make-a-composition.md)
 - [Animate with keyframes](guides/animate-with-keyframes.md)
 - [Add an effect](guides/add-an-effect.md)
@@ -21,7 +21,7 @@ EffectCraft is young and in alpha. It cannot open After Effects projects (`.aep`
 
 ## When something is wrong
 
-- [EffectCraft does not use my graphics card](troubleshooting/gpu-not-used.md)
+- [SnipeFX does not use my graphics card](troubleshooting/gpu-not-used.md)
 - [Footage is missing or offline](troubleshooting/footage-missing.md)
 
 ## Sections
@@ -33,4 +33,4 @@ EffectCraft is young and in alpha. It cannot open After Effects projects (`.aep`
 
 ## Get help
 
-Ask in [Discord](https://discord.gg/artcraft) or open an issue in the [issue tracker](https://github.com/storytold/effectcraft/issues). Say which version and which system you use.
+Ask in [Discord](https://discord.gg/vs3eh5YhX) or open an issue in the [issue tracker](https://github.com/steve12345585/snipefx/issues). Say which version and which system you use.

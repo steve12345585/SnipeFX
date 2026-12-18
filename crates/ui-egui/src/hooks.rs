@@ -9,7 +9,7 @@ pub type SystemThemeFn = Box<dyn Fn(&egui::Context) -> Option<egui::Theme>>;
 pub enum FileDialog {
     /// Files to open or import with these extensions; several when `many`.
     Open { exts: Vec<String>, many: bool },
-    /// An EffectCraft project to open.
+    /// An SnipeFX project to open.
     OpenProject,
     /// A folder.
     Folder,
@@ -35,7 +35,7 @@ impl FileDialog {
     /// The save dialog for `default`, as [`Hooks::save_dialog`] picks it.
     pub fn save(default: &str) -> Self {
         let ext = std::path::Path::new(default).extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_default();
-        Self::Save { default: default.to_string(), project: ext.eq_ignore_ascii_case("ecproj"), ext }
+        Self::Save { default: default.to_string(), project: ["snipefx", "ecproj"].iter().any(|e| ext.eq_ignore_ascii_case(e)), ext }
     }
 }
 
@@ -98,7 +98,7 @@ impl Hooks {
         let path = std::path::Path::new(default);
         let ext = path.extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_default();
         match (&self.pick_save_file, &self.pick_save) {
-            (Some(pick), _) if !ext.eq_ignore_ascii_case("ecproj") => Some(pick(default, &ext)),
+            (Some(pick), _) if !["snipefx", "ecproj"].iter().any(|e| ext.eq_ignore_ascii_case(e)) => Some(pick(default, &ext)),
             (_, Some(pick)) => Some(pick(&path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())),
             (Some(pick), None) => Some(pick(default, &ext)),
             (None, None) => None,

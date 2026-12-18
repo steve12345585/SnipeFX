@@ -1,5 +1,5 @@
 [package]
-name = "effectcraft-render"
+name = "snipefx-render"
 description = "The CPU compositor: property evaluation, layer sources (solids, footage, text, shapes, precomps), masks, effects, track mattes, 2D/3D transforms, motion blur and blending"
 version.workspace = true
 edition.workspace = true
@@ -10,18 +10,18 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
-effectcraft-time = { workspace = true }
-effectcraft-geom = { workspace = true }
-effectcraft-color = { workspace = true }
-effectcraft-keyframe = { workspace = true }
-effectcraft-project = { workspace = true }
-effectcraft-raster = { workspace = true }
+snipefx-time = { workspace = true }
+snipefx-geom = { workspace = true }
+snipefx-color = { workspace = true }
+snipefx-keyframe = { workspace = true }
+snipefx-project = { workspace = true }
+snipefx-raster = { workspace = true }
 half = { workspace = true }
-effectcraft-path = { workspace = true }
-effectcraft-text = { workspace = true }
-effectcraft-effects = { workspace = true }
+snipefx-path = { workspace = true }
+snipefx-text = { workspace = true }
+snipefx-effects = { workspace = true }
 lz4_flex = { version = "0.14", default-features = false, features = ["std", "safe-encode", "safe-decode", "checked-decode"] }
-effectcraft-model = { workspace = true }
+snipefx-model = { workspace = true }
 craft-texture = { workspace = true }
 kurbo = { workspace = true }
 rayon = { workspace = true }

@@ -1,0 +1,8 @@
+asset:        snipefx.ico
+title:        SnipeFX Windows app icon
+author:       SnipeFX contributors (artwork by the project owner)
+source:       original work
+license:      MIT OR Apache-2.0
+license-file: assets/app-icon/LICENSE.txt
+added:        2026-12-12 by SnipeFX contributors (Devin agent, rebrand)
+notes:        Multi-size ICO generated from the FX-monogram master.

@@ -1,33 +1,35 @@
-//! Where EffectCraft keeps its per-user data (settings, shortcuts, crash recovery, logs, models,
+//! Where SnipeFX keeps its per-user data (settings, shortcuts, crash recovery, logs, models,
 //! plug-ins): the one directory [`config_dir`](crate::config_dir) returns.
 //!
 //! In order:
 //! 1. A validated Nightly profile root (`set_profile_root`), set once at startup by the desktop
 //!    app before anything reads this module: every file below then stays in that private folder.
-//! 2. `EFFECTCRAFT_CONFIG_DIR`, when set (tests, agents, custom setups).
+//! 2. `SNIPEFX_CONFIG_DIR`, when set (tests, agents, custom setups).
 //! 3. **Portable mode** (#993): a marker file ([`PORTABLE_MARKERS`]) beside the executable puts
-//!    everything in `<exe dir>/EffectCraftData`, so a portable copy on a USB stick leaves nothing in
+//!    everything in `<exe dir>/SnipeFXData`, so a portable copy on a USB stick leaves nothing in
 //!    `%APPDATA%`. The Windows portable zip ships with `portable.txt`; the MSI doesn't. If that
 //!    folder can't be written (read-only medium, Program Files), a warning is logged and the
 //!    platform folder is used.
-//! 4. The platform convention: macOS `~/Library/Application Support/EffectCraft`, Windows
-//!    `%APPDATA%\EffectCraft`, Linux `$XDG_CONFIG_HOME/effectcraft` or `~/.config/effectcraft`.
+//! 4. The platform convention: macOS `~/Library/Application Support/SnipeFX`, Windows
+//!    `%APPDATA%\SnipeFX`, Linux `$XDG_CONFIG_HOME/snipefx` or `~/.config/snipefx`.
 
 use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 /// Files beside the executable that switch on portable mode (either one; contents are ignored).
-pub const PORTABLE_MARKERS: [&str; 2] = ["portable.txt", "EffectCraft.portable"];
+pub const PORTABLE_MARKERS: [&str; 3] = ["portable.txt", "SnipeFX.portable", "EffectCraft.portable"];
 /// The data folder created beside the executable in portable mode.
-pub const PORTABLE_DATA_DIR: &str = "EffectCraftData";
+pub const PORTABLE_DATA_DIR: &str = "SnipeFXData";
+/// The EffectCraft-era portable folder: kept so an upgraded portable install finds its data.
+const LEGACY_PORTABLE_DATA_DIR: &str = "EffectCraftData";
 
 /// How [`DataDir::dir`] was chosen.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Mode {
-    /// `EFFECTCRAFT_CONFIG_DIR`.
+    /// `SNIPEFX_CONFIG_DIR`.
     Override,
-    /// `<exe dir>/EffectCraftData`.
+    /// `<exe dir>/SnipeFXData`.
     Portable,
     /// The platform's per-user config directory.
     Platform,
@@ -83,14 +85,18 @@ pub fn resolve_with_profile(profile: Option<&Path>, env: impl Fn(&str) -> Option
 
 /// Resolve the data directory from the environment (`env`) and the executable's folder.
 pub fn resolve(env: impl Fn(&str) -> Option<OsString>, exe_dir: Option<&Path>) -> DataDir {
-    if let Some(d) = env("EFFECTCRAFT_CONFIG_DIR") {
+    if let Some(d) = env("SNIPEFX_CONFIG_DIR").or_else(|| env("EFFECTCRAFT_CONFIG_DIR")) {
         return DataDir { dir: Some(PathBuf::from(d)), mode: Mode::Override, warning: None };
     }
     let platform = platform_dir(&env);
     let Some((exe_dir, marker)) = exe_dir.and_then(|d| portable_marker(d).map(|m| (d, m))) else {
         return DataDir { dir: platform, mode: Mode::Platform, warning: None };
     };
-    let data = exe_dir.join(PORTABLE_DATA_DIR);
+    let data = match () {
+        () if exe_dir.join(PORTABLE_DATA_DIR).is_dir() => exe_dir.join(PORTABLE_DATA_DIR),
+        () if exe_dir.join(LEGACY_PORTABLE_DATA_DIR).is_dir() => exe_dir.join(LEGACY_PORTABLE_DATA_DIR),
+        () => exe_dir.join(PORTABLE_DATA_DIR),
+    };
     match ensure_writable(&data) {
         Ok(()) => DataDir { dir: Some(data), mode: Mode::Portable, warning: None },
         Err(e) => {
@@ -104,14 +110,16 @@ pub fn resolve(env: impl Fn(&str) -> Option<OsString>, exe_dir: Option<&Path>) -
 
 /// The platform convention, from `env` (so tests can fake `HOME`/`APPDATA`/`XDG_CONFIG_HOME`).
 pub fn platform_dir(env: &impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
+    // The SnipeFX folder wins; an existing EffectCraft-era folder is kept so settings survive a rename.
+    let pick = |new: PathBuf, legacy: PathBuf| if !new.is_dir() && legacy.is_dir() { legacy } else { new };
     let home = || env("HOME").map(PathBuf::from);
     if cfg!(target_os = "macos") {
-        return home().map(|h| h.join("Library/Application Support/EffectCraft"));
+        return home().map(|h| pick(h.join("Library/Application Support/SnipeFX"), h.join("Library/Application Support/EffectCraft")));
     }
     if cfg!(target_os = "windows") {
-        return env("APPDATA").map(|a| PathBuf::from(a).join("EffectCraft"));
+        return env("APPDATA").map(|a| pick(PathBuf::from(&a).join("SnipeFX"), PathBuf::from(a).join("EffectCraft")));
     }
-    env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| home().map(|h| h.join(".config"))).map(|c| c.join("effectcraft"))
+    env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| home().map(|h| h.join(".config"))).map(|c| pick(c.join("snipefx"), c.join("effectcraft")))
 }
 
 /// The first portable marker file in `exe_dir`, if any.
@@ -137,7 +145,7 @@ mod tests {
 
     fn temp(tag: &str) -> PathBuf {
         static N: AtomicUsize = AtomicUsize::new(0);
-        let d = std::env::temp_dir().join(format!("effectcraft-app-dirs-{tag}-{}-{}", std::process::id(), N.fetch_add(1, Ordering::Relaxed)));
+        let d = std::env::temp_dir().join(format!("snipefx-app-dirs-{tag}-{}-{}", std::process::id(), N.fetch_add(1, Ordering::Relaxed)));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
@@ -165,11 +173,11 @@ mod tests {
         assert!(d.warning.is_none());
         let dir = d.dir.unwrap();
         if cfg!(target_os = "macos") {
-            assert_eq!(dir, root.join("home/Library/Application Support/EffectCraft"));
+            assert_eq!(dir, root.join("home/Library/Application Support/SnipeFX"));
         } else if cfg!(target_os = "windows") {
-            assert_eq!(dir, root.join("appdata").join("EffectCraft"));
+            assert_eq!(dir, root.join("appdata").join("SnipeFX"));
         } else {
-            assert_eq!(dir, root.join("home/.config/effectcraft"));
+            assert_eq!(dir, root.join("home/.config/snipefx"));
         }
         assert!(!exe.join(PORTABLE_DATA_DIR).exists(), "no portable folder without a marker");
         let _ = std::fs::remove_dir_all(&root);
@@ -179,14 +187,14 @@ mod tests {
     fn either_marker_keeps_everything_beside_the_exe() {
         for marker in PORTABLE_MARKERS {
             let root = temp("portable");
-            let exe = root.join("EffectCraft");
+            let exe = root.join("SnipeFX");
             std::fs::create_dir_all(&exe).unwrap();
             std::fs::write(exe.join(marker), b"").unwrap();
             let d = resolve(fake_home(&root), Some(&exe));
             assert_eq!(d.mode, Mode::Portable, "{marker}");
             assert!(d.warning.is_none());
             let dir = d.dir.unwrap();
-            assert_eq!(dir, exe.join("EffectCraftData"));
+            assert_eq!(dir, exe.join("SnipeFXData"));
             assert!(dir.is_dir(), "the data folder is created");
             assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 0, "the write probe is removed");
             assert!(!root.join("home").exists() && !root.join("appdata").exists(), "nothing written to the user folder");
@@ -232,7 +240,7 @@ mod tests {
         std::fs::create_dir_all(&exe).unwrap();
         std::fs::write(exe.join("portable.txt"), b"").unwrap();
         let custom = root.join("custom");
-        let d = resolve(env_of(&[("EFFECTCRAFT_CONFIG_DIR", &custom)]), Some(&exe));
+        let d = resolve(env_of(&[("SNIPEFX_CONFIG_DIR", &custom)]), Some(&exe));
         assert_eq!((d.mode, d.dir), (Mode::Override, Some(custom)));
         assert!(!exe.join(PORTABLE_DATA_DIR).exists());
         let _ = std::fs::remove_dir_all(&root);
@@ -245,8 +253,8 @@ mod tests {
         std::fs::create_dir_all(&exe).unwrap();
         std::fs::write(exe.join(PORTABLE_MARKERS[0]), b"").unwrap();
         let custom = root.join("custom");
-        let env = env_of(&[("EFFECTCRAFT_CONFIG_DIR", &custom), ("HOME", &root), ("APPDATA", &root)]);
-        let profile = root.join("launcher/profiles/effectcraft");
+        let env = env_of(&[("SNIPEFX_CONFIG_DIR", &custom), ("HOME", &root), ("APPDATA", &root)]);
+        let profile = root.join("launcher/profiles/snipefx");
         let d = resolve_with_profile(Some(&profile), &env, Some(&exe));
         assert_eq!((d.mode, d.dir.as_deref()), (Mode::Override, Some(profile.as_path())));
         assert!(d.warning.is_none());

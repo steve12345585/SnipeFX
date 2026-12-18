@@ -4,9 +4,9 @@
 
 use std::sync::Arc;
 
-use effectcraft_project::{Footage, FootageKind, ItemId};
-use effectcraft_raster::Image;
-use effectcraft_time::{FrameRate, Tick};
+use snipefx_project::{Footage, FootageKind, ItemId};
+use snipefx_raster::Image;
+use snipefx_time::{FrameRate, Tick};
 use serde_json::json;
 
 use crate::Session;

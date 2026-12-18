@@ -36,7 +36,7 @@ jobs:
       || (contains(github.event.pull_request.labels.*.name, 'sonar')
       && (github.event.action != 'labeled' || github.event.label.name == 'sonar'))
     # Track shared CI improvements on main.
-    uses: storytold/craft-common-actions/.github/workflows/sonarcloud.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/sonarcloud.yml@main
     with:
       # Match the main gate and its glibc 2.39 render goldens.
       runner: ubuntu-24.04

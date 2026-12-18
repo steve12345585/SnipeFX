@@ -6,9 +6,9 @@
 
 use std::io::Write;
 
-use effectcraft_project::Comp;
-use effectcraft_project::render_queue::Channels;
-use effectcraft_time::Tick;
+use snipefx_project::Comp;
+use snipefx_project::render_queue::Channels;
+use snipefx_time::Tick;
 
 use crate::encode::VideoEncoder;
 use crate::pipeline::Stage;

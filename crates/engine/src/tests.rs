@@ -1,5 +1,5 @@
 use crate::Session;
-use effectcraft_project::{ItemId, LayerId, Project};
+use snipefx_project::{ItemId, LayerId, Project};
 use serde_json::json;
 
 mod add_item_options;

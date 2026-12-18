@@ -1,11 +1,11 @@
 # MCP conventions
 
-Run `effectcraft-cli mcp`: it reaches the open EffectCraft window while the ArtCraft Launcher's
-Settings › AI agents switch lets agents use EffectCraft, runs headless while it doesn't, and
-follows the closed-app choice while it does and EffectCraft is closed
+Run `snipefx-cli mcp`: it reaches the open SnipeFX window while the Snipe Hub's
+Settings › AI agents switch lets agents use SnipeFX, runs headless while it doesn't, and
+follows the closed-app choice while it does and SnipeFX is closed
 ([agents.md](agents.md#agents-in-the-open-window)). `--headless` always runs headless, and
-`--when-closed launch|headless|error` chooses what happens while EffectCraft is closed.
-`effectcraft-cli mcp --bridge 9877` (deprecated) still drives a desktop app started with
+`--when-closed launch|headless|error` chooses what happens while SnipeFX is closed.
+`snipefx-cli mcp --bridge 9877` (deprecated) still drives a desktop app started with
 `--control 9877`.
 
 `agent_folders` (no arguments) names the folders the session's file commands may use:
@@ -51,7 +51,7 @@ Each tool has a title and read-only, destructive, idempotent and
 open-world hints. Tools with an optional output path are conservatively annotated as file writers.
 
 Unknown top-level tool argument keys return JSON-RPC `-32602` naming the key and accepted
-arguments. EffectCraft already rejects unknown engine command parameters; that behaviour is
+arguments. SnipeFX already rejects unknown engine command parameters; that behaviour is
 preserved. Tool failures (including escaped panics) return `isError: true`, and so does any JSON
 result with a `failed` count above zero (a `command_batch` / `batch` with a failed step, a
 render whose queue items did not all finish), even though the other steps or items succeeded:
@@ -59,13 +59,13 @@ read `results` / `items` for the details. Malformed JSON
 returns `-32700` with a null id and the session keeps serving. The MCP backend owns its session
 without a mutex; the engine's render-job mutexes already recover poisoned locks.
 
-Resources `effectcraft://document` and `effectcraft://commands` return JSON matching
+Resources `snipefx://document` and `snipefx://commands` return JSON matching
 `doc_inspect` and `command_list`. Clients declaring MCP 2026-07-28 in per-request `_meta`
 receive `resultType: complete` and list/read cache hints; document reads are never cached.
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"command_run","arguments":{"id":"comp.new","params":{"width":640,"height":360}}}}
-{"jsonrpc":"2.0","id":2,"method":"resources/read","params":{"uri":"effectcraft://document"}}
+{"jsonrpc":"2.0","id":2,"method":"resources/read","params":{"uri":"snipefx://document"}}
 ```
 
 ## Two outputs on one file

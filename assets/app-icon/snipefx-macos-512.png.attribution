@@ -1,0 +1,8 @@
+asset:        snipefx-macos-512.png
+title:        SnipeFX runtime Dock icon (macOS)
+author:       SnipeFX contributors (artwork by the project owner)
+source:       original work
+license:      MIT OR Apache-2.0
+license-file: assets/app-icon/LICENSE.txt
+added:        2026-12-12 by SnipeFX contributors (Devin agent, rebrand)
+notes:        512 px render of the FX-monogram master for the macOS icon pipeline.

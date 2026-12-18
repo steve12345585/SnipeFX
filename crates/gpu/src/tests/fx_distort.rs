@@ -1,10 +1,10 @@
 //! Distort / stylize GPU effects vs the CPU effects (the oracle): see `fx_distort.rs`.
 
-use effectcraft_keyframe::Value;
-use effectcraft_project::build::{self, Ids};
-use effectcraft_project::{BitDepth, LayerSource};
-use effectcraft_render::RenderOpts;
-use effectcraft_time::Tick;
+use snipefx_keyframe::Value;
+use snipefx_project::build::{self, Ids};
+use snipefx_project::{BitDepth, LayerSource};
+use snipefx_render::RenderOpts;
+use snipefx_time::Tick;
 
 use crate::tests::{Scene, check, compare_at, effect_case, effect_direct, n, opts, set};
 

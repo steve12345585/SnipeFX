@@ -1,7 +1,7 @@
 //! PhotoCraft bundles written from synthetic manifest data.
 
-use effectcraft_color::BlendMode;
-use effectcraft_project::{ItemId, ItemKind, LayerSource};
+use snipefx_color::BlendMode;
+use snipefx_project::{ItemId, ItemKind, LayerSource};
 use serde_json::{Value, json};
 
 use crate::Session;
@@ -9,8 +9,8 @@ use crate::Session;
 struct Import;
 
 impl crate::Importer for Import {
-    fn probe(&self, path: &str) -> Result<effectcraft_project::Footage, String> {
-        effectcraft_media::probe(path).map_err(|e| e.to_string())
+    fn probe(&self, path: &str) -> Result<snipefx_project::Footage, String> {
+        snipefx_media::probe(path).map_err(|e| e.to_string())
     }
 }
 
@@ -32,7 +32,7 @@ fn bundle_sized(layers: Value, size: (u32, u32)) -> Vec<u8> {
         "thumbnail":null,"composite":"composite/preview.png"});
     let mut png = std::io::Cursor::new(Vec::new());
     image::DynamicImage::ImageRgba8(image::RgbaImage::from_pixel(4, 3, image::Rgba([20, 30, 40, 255]))).write_to(&mut png, image::ImageFormat::Png).unwrap();
-    effectcraft_lottie::zip::store(&[("manifest.json".into(), serde_json::to_vec(&manifest).unwrap()), ("composite/preview.png".into(), png.into_inner())])
+    snipefx_lottie::zip::store(&[("manifest.json".into(), serde_json::to_vec(&manifest).unwrap()), ("composite/preview.png".into(), png.into_inner())])
 }
 
 fn fixture(name: &str, layers: Value) -> String {
@@ -40,7 +40,7 @@ fn fixture(name: &str, layers: Value) -> String {
 }
 
 fn fixture_bytes(name: &str, bytes: Vec<u8>) -> String {
-    let dir = std::env::temp_dir().join(format!("effectcraft-pcraft-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("snipefx-pcraft-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join(name);
     std::fs::write(&path, bytes).unwrap();
@@ -57,7 +57,7 @@ fn photocraft_composite_imports_as_footage() {
     let ItemKind::Footage(f) = &s.project.item(id).unwrap().kind else { panic!("not footage") };
     assert_eq!((f.path.as_str(), f.width, f.height, f.codec.as_str()), (path.as_str(), 4, 3, "PhotoCraft"));
     assert!(r["warnings"].as_array().unwrap().iter().any(|w| w.as_str().is_some_and(|w| w.contains("4 × 3") && w.contains("8 × 6"))), "{r}");
-    let image = effectcraft_media::MediaPool::new().frame_at(f, effectcraft_time::Tick::ZERO).unwrap();
+    let image = snipefx_media::MediaPool::new().frame_at(f, snipefx_time::Tick::ZERO).unwrap();
     assert_eq!((image.width, image.height), (4, 3));
     assert!((image.data[0][0] - 20.0 / 255.0).abs() < 1e-6);
     std::fs::remove_file(path).unwrap();
@@ -106,7 +106,7 @@ fn photocraft_composition_keeps_layer_names_visibility_opacity_and_blend() {
     let LayerSource::Footage { item } = nested.source else { panic!("nested layer is not footage") };
     let ItemKind::Footage(f) = &s.project.item(item).unwrap().kind else { panic!("not footage") };
     assert_eq!(f.layer.as_ref().unwrap().index, 3);
-    let image = effectcraft_media::MediaPool::new().frame_at(f, effectcraft_time::Tick::ZERO).unwrap();
+    let image = snipefx_media::MediaPool::new().frame_at(f, snipefx_time::Tick::ZERO).unwrap();
     assert_eq!((image.width, image.height), (8, 6));
     assert_eq!(image.data[0], [0.0, 0.0, 1.0, 1.0]);
     let saved = s.project.to_json();
@@ -204,7 +204,7 @@ fn photocraft_optional_canvas_metadata_does_not_block_probed_footage() {
         let ItemKind::Footage(f) = &s.project.item(id).unwrap().kind else { panic!("not footage") };
         assert_eq!((f.width, f.height), (4, 3));
         assert_eq!(
-            effectcraft_media::MediaPool::new().frame_at(f, effectcraft_time::Tick::ZERO).unwrap().data[0],
+            snipefx_media::MediaPool::new().frame_at(f, snipefx_time::Tick::ZERO).unwrap().data[0],
             [20.0 / 255.0, 30.0 / 255.0, 40.0 / 255.0, 1.0]
         );
         std::fs::remove_file(path).unwrap();
@@ -213,7 +213,7 @@ fn photocraft_optional_canvas_metadata_does_not_block_probed_footage() {
 
 #[test]
 fn photocraft_masks_and_sample_depths_decode_through_the_media_pool() {
-    use effectcraft_project::{AlphaMode, Footage, SourceLayer};
+    use snipefx_project::{AlphaMode, Footage, SourceLayer};
     for (sample, color, expected) in [
         ("U8", "ff0000ff", 1.0),
         ("U16", "ffff00000000ffff", 1.0),
@@ -234,17 +234,17 @@ fn photocraft_masks_and_sample_depths_decode_through_the_media_pool() {
             layer: Some(SourceLayer { index: 0, name: "Masked".into(), layer_size: false, embedded: None, placed: false }),
             ..Default::default()
         };
-        let pool = effectcraft_media::MediaPool::new();
-        let image = pool.frame_at(&f, effectcraft_time::Tick::ZERO).unwrap();
+        let pool = snipefx_media::MediaPool::new();
+        let image = pool.frame_at(&f, snipefx_time::Tick::ZERO).unwrap();
         let coverage = 1.0 - 0.5 * (1.0 - 128.0 / 255.0);
         assert!((image.data[0][0] - expected * coverage).abs() < 1e-5, "{sample}: {:?}", image.data[0]);
         assert!((image.data[0][3] - coverage).abs() < 1e-6);
         f.alpha = AlphaMode::Premultiplied;
-        let image = pool.frame_at(&f, effectcraft_time::Tick::ZERO).unwrap();
+        let image = pool.frame_at(&f, snipefx_time::Tick::ZERO).unwrap();
         assert!((image.data[0][0] - expected * coverage).abs() < 1e-5, "masked premultiplied {sample}: {:?}", image.data[0]);
         assert!((image.data[0][3] - coverage).abs() < 1e-6);
         f.alpha = AlphaMode::Ignore;
-        let image = pool.frame_at(&f, effectcraft_time::Tick::ZERO).unwrap();
+        let image = pool.frame_at(&f, snipefx_time::Tick::ZERO).unwrap();
         assert!((image.data[0][0] - expected).abs() < 1e-5);
         assert_eq!(image.data[0][3], 1.0, "Ignore Alpha includes the source mask");
         std::fs::remove_file(path).unwrap();
@@ -269,17 +269,17 @@ fn photocraft_overlapping_layers_render_in_source_stack_order() {
             )
         ]),
     );
-    let mut s = Session { footage: std::sync::Arc::new(effectcraft_media::MediaPool::new()), ..Default::default() };
+    let mut s = Session { footage: std::sync::Arc::new(snipefx_media::MediaPool::new()), ..Default::default() };
     let result = s.execute("file.import", json!({"paths":[path],"importAs":"composition"})).unwrap();
     let comp = ItemId(result["comps"][0].as_u64().unwrap());
-    let image = s.render(comp, effectcraft_time::Tick::ZERO, Default::default());
+    let image = s.render(comp, snipefx_time::Tick::ZERO, Default::default());
     assert_eq!(image.data[0], [0.0, 0.0, 1.0, 1.0], "the source's top layer must cover both lower layers");
     std::fs::remove_file(path).unwrap();
 }
 
 #[test]
 fn photocraft_bad_metadata_and_missing_layer_pixels_report_errors() {
-    use effectcraft_project::{AlphaMode, Footage, SourceLayer};
+    use snipefx_project::{AlphaMode, Footage, SourceLayer};
     for (name, bytes) in [
         ("empty-side.pcraft", bundle_sized(json!([]), (0, 6))),
         ("large-canvas.pcraft", bundle_sized(json!([]), (30_000, 30_000))),
@@ -305,10 +305,10 @@ fn photocraft_bad_metadata_and_missing_layer_pixels_report_errors() {
         layer: Some(SourceLayer { index: 0, name: "Text".into(), layer_size: false, embedded: None, placed: false }),
         ..Default::default()
     };
-    let pool = effectcraft_media::MediaPool::new();
-    assert!(pool.frame_at(&f, effectcraft_time::Tick::ZERO).unwrap_err().to_string().contains("no saved pixels"));
+    let pool = snipefx_media::MediaPool::new();
+    assert!(pool.frame_at(&f, snipefx_time::Tick::ZERO).unwrap_err().to_string().contains("no saved pixels"));
     f.layer.as_mut().unwrap().index = 99;
-    assert!(pool.frame_at(&f, effectcraft_time::Tick::ZERO).unwrap_err().to_string().contains("no PhotoCraft layer"));
+    assert!(pool.frame_at(&f, snipefx_time::Tick::ZERO).unwrap_err().to_string().contains("no PhotoCraft layer"));
     std::fs::remove_file(path).unwrap();
 }
 
@@ -317,7 +317,7 @@ fn photocraft_bad_metadata_and_missing_layer_pixels_report_errors() {
 fn photocraft_large_files_are_rejected_before_reading() {
     let path = fixture_bytes("large-sparse.pcraft", b"PK\x03\x04".to_vec());
     std::fs::OpenOptions::new().write(true).open(&path).unwrap().set_len((512 << 20) + 1).unwrap();
-    assert!(effectcraft_media::probe(&path).unwrap_err().to_string().contains("512 MiB input limit"));
+    assert!(snipefx_media::probe(&path).unwrap_err().to_string().contains("512 MiB input limit"));
     let mut s = Session::default();
     let before = s.project.items.len();
     let r = s.execute("file.import", json!({"paths":[path],"importAs":"composition"})).unwrap();
@@ -328,7 +328,7 @@ fn photocraft_large_files_are_rejected_before_reading() {
 
 #[test]
 fn photocraft_layer_buffers_are_bounded_before_decoding_pixels() {
-    use effectcraft_project::{AlphaMode, Footage, SourceLayer};
+    use snipefx_project::{AlphaMode, Footage, SourceLayer};
     // An invalid source sample proves the budget is checked before the pixel reader.
     let mut raster = layer("Large masked layer", true, 1.0, "Normal", json!({"kind":"raster","surface":surface("invalid-pixel-sample")}));
     raster["mask"] = json!({"enabled":true,"density":1.0,"feather":4.0,
@@ -343,7 +343,7 @@ fn photocraft_layer_buffers_are_bounded_before_decoding_pixels() {
         layer: Some(SourceLayer { index: 0, name: "Large masked layer".into(), layer_size: false, embedded: None, placed: false }),
         ..Default::default()
     };
-    let error = effectcraft_media::MediaPool::new().frame_at(&f, effectcraft_time::Tick::ZERO).unwrap_err().to_string();
+    let error = snipefx_media::MediaPool::new().frame_at(&f, snipefx_time::Tick::ZERO).unwrap_err().to_string();
     assert!(error.contains("1 GiB working-buffer budget") && error.contains("Footage"), "{error}");
     std::fs::remove_file(path).unwrap();
 }
@@ -365,7 +365,7 @@ fn photocraft_group_nesting_stays_within_the_composition_renderer_limit() {
             layers = json!([layer(&format!("Group {index}"), true, 1.0, blend, json!({"kind":"group","children":layers}))]);
         }
         let path = fixture(&format!("nesting-{depth}-{blend}.pcraft"), layers);
-        let mut s = Session { footage: std::sync::Arc::new(effectcraft_media::MediaPool::new()), ..Default::default() };
+        let mut s = Session { footage: std::sync::Arc::new(snipefx_media::MediaPool::new()), ..Default::default() };
         let before = s.project.items.len();
         let result = s.execute("file.import", json!({"paths":[path],"importAs":"composition"})).unwrap();
         if let Some(levels) = refused {
@@ -376,7 +376,7 @@ fn photocraft_group_nesting_stays_within_the_composition_renderer_limit() {
             );
         } else {
             let comp = ItemId(result["comps"][0].as_u64().unwrap());
-            assert_eq!(s.render(comp, effectcraft_time::Tick::ZERO, Default::default()).data[0], [0.0, 0.0, 1.0, 1.0], "{depth} {blend}");
+            assert_eq!(s.render(comp, snipefx_time::Tick::ZERO, Default::default()).data[0], [0.0, 0.0, 1.0, 1.0], "{depth} {blend}");
         }
         std::fs::remove_file(path).unwrap();
     }

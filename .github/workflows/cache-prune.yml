@@ -47,7 +47,7 @@ jobs:
             api.github.com:443
       # A failed pass warns; the next run's prune deletes what it missed.
       - name: Prune replaced cache entries
-        uses: storytold/craft-common-actions/actions/cache-prune@main
+        uses: steve12345585/snipe-common-actions/actions/cache-prune@main
         continue-on-error: true
         with:
           # The gate's corpus cache (ci.yml cache-key), keyed on corpus.lock's hash.

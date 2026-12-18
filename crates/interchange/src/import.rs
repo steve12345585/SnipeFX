@@ -2,11 +2,11 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
-use effectcraft_color::{BlendMode, Label};
-use effectcraft_keyframe::{Keyframe, Value};
-use effectcraft_project::build::Ids;
-use effectcraft_project::{AlphaMode, Comp, Footage, FootageKind, ItemId, ItemKind, Layer, LayerSource, Marker, Node, ParamUi, Project, Property, Solid};
-use effectcraft_time::{FrameRate, Tick};
+use snipefx_color::{BlendMode, Label};
+use snipefx_keyframe::{Keyframe, Value};
+use snipefx_project::build::Ids;
+use snipefx_project::{AlphaMode, Comp, Footage, FootageKind, ItemId, ItemKind, Layer, LayerSource, Marker, Node, ParamUi, Project, Property, Solid};
+use snipefx_time::{FrameRate, Tick};
 use filmcraft_media::{Generator, MediaKind};
 use filmcraft_project as fp;
 use serde::{Deserialize, Serialize};
@@ -472,7 +472,7 @@ impl Importer<'_> {
         if audio_track && !has_audio {
             return None;
         }
-        let mut l = effectcraft_project::build::layer(self.project, comp, &ti.name, source.clone(), size, None);
+        let mut l = snipefx_project::build::layer(self.project, comp, &ti.name, source.clone(), size, None);
         if is_adjustment {
             l.switches.adjustment = true;
         }
@@ -491,7 +491,7 @@ impl Importer<'_> {
             }
             (1.0, 100.0)
         } else {
-            let stretch = effectcraft_project::limits::stretch(100.0 / raw);
+            let stretch = snipefx_project::limits::stretch(100.0 / raw);
             if stretch.to_bits() == (100.0 / raw).to_bits() {
                 (raw, stretch)
             } else {
@@ -707,7 +707,7 @@ fn interp_in(k: Keyframe, i: fp::Interpolation) -> Keyframe {
         fp::Interpolation::Linear => k,
         fp::Interpolation::Hold => {
             let mut k = k;
-            k.out_interp = effectcraft_keyframe::Interp::Hold;
+            k.out_interp = snipefx_keyframe::Interp::Hold;
             k
         }
         _ => k.eased(),

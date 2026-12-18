@@ -7,12 +7,12 @@ use std::path::Path;
 use std::process::Command;
 
 use craft_media::isobmff::{ColorInfo, TrackKind};
-use effectcraft_color::Label;
-use effectcraft_export::render_queue::{OutputFormat, OutputModule, RenderSettings, TimeSpan};
-use effectcraft_export::{Job, export};
-use effectcraft_project::{ColorSpace, Comp, ItemKind, LayerSource, Project, Solid, build};
-use effectcraft_render::NoFootage;
-use effectcraft_time::{FrameRate, Tick};
+use snipefx_color::Label;
+use snipefx_export::render_queue::{OutputFormat, OutputModule, RenderSettings, TimeSpan};
+use snipefx_export::{Job, export};
+use snipefx_project::{ColorSpace, Comp, ItemKind, LayerSource, Project, Solid, build};
+use snipefx_render::NoFootage;
+use snipefx_time::{FrameRate, Tick};
 
 /// (name, Output color space, H.273 primaries / transfer / matrix, the same as ffprobe names them)
 const ROWS: &[(&str, Option<ColorSpace>, [u16; 3], [&str; 3])] = &[

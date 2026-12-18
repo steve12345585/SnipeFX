@@ -21,15 +21,15 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## Changing code
 
 8. A PR SHOULD cover one issue and change nothing the fix does not need, except refactors; open an issue for other bugs you find. Moving code and changing behaviour SHOULD be separate PRs, so a move reviews as a move.
-9. Reusable parsers, codecs, protocols and widgets SHOULD live in storytold/craft-libs: extend it instead of adding an app copy. A move is its own PR that keeps behaviour, limits, attribution and tests; app-specific policy stays in the app. An app SHOULD NOT depend on another app's crates.
-10. Git dependencies SHOULD come only from storytold, with all storytold/craft-libs crates at one `rev` that is merged on storytold/craft-libs `main`; a `rev` move is its own PR.
+9. Reusable parsers, codecs, protocols and widgets SHOULD live in steve12345585/snipe-libs: extend it instead of adding an app copy. A move is its own PR that keeps behaviour, limits, attribution and tests; app-specific policy stays in the app. An app SHOULD NOT depend on another app's crates.
+10. Git dependencies SHOULD come only from storytold, with all steve12345585/snipe-libs crates at one `rev` that is merged on steve12345585/snipe-libs `main`; a `rev` move is its own PR.
 11. Apps SHOULD be Rust only: no handwritten JavaScript or TypeScript, Tauri, Electron or webview.
 12. Calendar dates SHOULD use `chrono`; code SHOULD NOT hand-roll calendar or UTC math.
 13. Fix the code a lint reports; you SHOULD NOT silence it with an `allow` attribute or a lint-config edit. Non-test code SHOULD NOT panic; `unsafe`, with its `allow(unsafe_code)`, belongs only in modules `## This repository` names, each block with a `// SAFETY:` comment.
 14. Panels SHOULD change engine state only through registered commands, so the automation interface can do everything a panel does. Colours, sizes and fonts SHOULD come from theme tokens, so every theme applies. Every feature SHOULD also work without the GUI, through the automation interface.
 15. You SHOULD NOT present unsupported, partial or placeholder behaviour as success: tell the user, in the GUI and in CLI and automation results.
-16. User-facing text SHOULD go through the translation system with English as the key. Feature PRs SHOULD add English only; translations are added in storytold/craft-i18n. A missing translation shows in English and SHOULD NOT block a PR or release.
-17. Workflows SHOULD call storytold/craft-common-actions. A feature or fix PR SHOULD NOT change `.github/workflows/`; a CI change goes in its own PR, for its own review.
+16. User-facing text SHOULD go through the translation system with English as the key. Feature PRs SHOULD add English only; translations are added in steve12345585/Snipe-i18n. A missing translation shows in English and SHOULD NOT block a PR or release.
+17. Workflows SHOULD call steve12345585/snipe-common-actions. A feature or fix PR SHOULD NOT change `.github/workflows/`; a CI change goes in its own PR, for its own review.
 18. Agent entry points (`<app>-cli mcp`) MUST refuse to start without `--automation-read-root` and `--automation-write-root` and refuse file access outside them.
 19. An append-only progress log SHOULD get a new fragment file per change, at the path `## This repository` names, instead of editing the log, so parallel PRs don't conflict.
 20. You MUST keep secrets and personal details, except credits a person consented to, out of code, logs, fixtures and requests. You MUST report a vulnerability through the repository's private security advisory, never in public.
@@ -40,7 +40,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 
 23. You MUST NOT copy another product's code, assets or wording, and MUST NOT read GPL, LGPL or AGPL source. An agent that operates a proprietary app MUST only write a behaviour specification; an agent that writes code MUST NOT operate that app or read its install. Before learning from another product or adding an asset or fixture: read standards/clean-room.md.
 24. Every asset and fixture MUST be our own work or allowed by the clean-room standard, with its provenance recorded in the same change.
-25. Font files SHOULD go in storytold/craft-fonts, not other repositories. Before adding or embedding a font, read standards/licences.md.
+25. Font files SHOULD go in steve12345585/snipe-fonts, not other repositories. Before adding or embedding a font, read standards/licences.md.
 26. A new dependency's licence MUST be on standards/licences.md; one not on it needs a merged RFC first, so leave the dependency out until then.
 
 ## Tests
@@ -63,11 +63,11 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are used as in RFC 2119
 ## This repository
 <!-- craft-agents:end -->
 
-EffectCraft is an open-source, Rust-native motion-graphics and compositing app (After Effects-class) for desktop and the web (WASM).
+SnipeFX is an open-source, Rust-native motion-graphics and compositing app (After Effects-class) for desktop and the web (WASM).
 
 ### Layout
 - Layers, checked by `cargo xtask layers`: nothing below L5 depends on egui, eframe, winit, rfd or cpal; L0-L4 build for wasm32. Details: [`docs/architecture.md`](docs/architecture.md).
-- Time is `effectcraft_time::Tick` (254 016 000 000 per second); keyframe times are layer time.
+- Time is `snipefx_time::Tick` (254 016 000 000 per second); keyframe times are layer time.
 - Everything animatable is a `Property` in the layer's `PropGroup` tree, addressed by path (`transform/position`, `effects/#1/blurriness`, `@uid`).
 - Commands live in `crates/engine` (id, label, menu path, shortcut, params, `enabled()`, `run()`); the UI, CLI, control channel and MCP dispatch by id. Interactive widgets have automation ids; UI state is serde.
 - Progress docs: [`ROADMAP.md`](ROADMAP.md), [`docs/gaps.md`](docs/gaps.md) (ranked work list), [`docs/target-app-parity.md`](docs/target-app-parity.md). Other docs: [`CONTRIBUTING.md`](CONTRIBUTING.md), [`docs/testing.md`](docs/testing.md), [`docs/agents.md`](docs/agents.md) (driving the app over MCP and the control channel), [`docs/control-protocol.md`](docs/control-protocol.md), [`docs/contributors.md`](docs/contributors.md).
@@ -80,10 +80,10 @@ A craft-libs `rev` move is its own PR, opened before the change that needs it; b
 
 ### Paths and conventions
 - `unsafe`: none in the workspace, which sets `unsafe_code = "forbid"`. The example plug-in in `examples/plugins/` is outside the workspace and uses `unsafe` for the WebAssembly host calls.
-- Attribution: each asset `X` has a sidecar `X.attribution` (asset, title, author, source, license, license-file, added, notes), and a line in [`ATTRIBUTION.md`](ATTRIBUTION.md); `cargo xtask assets` checks both. Code-drawn assets (`crates/ui-egui/src/icons.rs`, `crates/engine/src/home/demo.rs`, `crates/effects`) are listed there too. The ArtCraft marks in `docs/brand/` use `LicenseRef-ArtCraft-Trademark` under `docs/brand/LICENSE-brand.txt`.
+- Attribution: each asset `X` has a sidecar `X.attribution` (asset, title, author, source, license, license-file, added, notes), and a line in [`ATTRIBUTION.md`](ATTRIBUTION.md); `cargo xtask assets` checks both. Code-drawn assets (`crates/ui-egui/src/icons.rs`, `crates/engine/src/home/demo.rs`, `crates/effects`) are listed there too. The Snipe marks in `docs/brand/` use `LicenseRef-Snipe-Trademark` under `docs/brand/LICENSE-brand.txt`.
 - Large real-file corpora: [storytold/photocraft-corpus](https://github.com/storytold/photocraft-corpus), fetched pinned and sha256-verified.
-- Run: `cargo run -p effectcraft -- --control 9877` (JSON lines, `docs/control-protocol.md`); the headless `snapshot` example renders a frame.
-- Community links (Help menu, About, header Discord button): https://discord.gg/artcraft, https://getartcraft.com, https://getartcraft.com/apps/effectcraft, https://github.com/storytold/effectcraft.
+- Run: `cargo run -p snipefx -- --control 9877` (JSON lines, `docs/control-protocol.md`); the headless `snapshot` example renders a frame.
+- Community links (Help menu, About, header Discord button): https://discord.gg/vs3eh5YhX, https://github.com/steve12345585/snipefx, https://github.com/steve12345585/snipefx, https://github.com/steve12345585/snipefx.
 - About-window credits: `contributors/people.toml`; `contributors/contributors.json` is generated. See `docs/contributors.md`.
 - `plan/` is an optional gitignored notebook (`plan/aftereffects/` may hold reference notes).
 - Some workflow files still run their own jobs.

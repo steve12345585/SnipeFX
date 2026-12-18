@@ -13,7 +13,7 @@ use crate::{Backend, Error, base64};
 /// Protocol revisions we speak, newest first. We answer with the client's if we know it.
 pub const PROTOCOL_VERSIONS: &[&str] = &["2025-06-18", "2025-03-26", "2024-11-05"];
 
-const INSTRUCTIONS: &str = "EffectCraft is an After Effects-class motion graphics compositor. Everything is an engine command: command_list discovers ids and params, command_run {id, params} runs them (undoable; command_batch runs several in order). Typical flow: command_run comp.new -> command_run layer.newText / layer.newSolid (returns the layer id) -> set_property / add_keyframe -> command_run effect.apply -> render_preview to look at the result. Inspect with doc_inspect, get_project, get_comp and get_layer (every property node carries its `path`, e.g. `transform/position`, `effects/#1/blurriness`). Times are seconds. In the open window (plain `mcp` while the ArtCraft Launcher lets agents use EffectCraft) screenshot and the ui_* tools show and operate it. agent_folders names the folders files may be opened from and saved to.";
+const INSTRUCTIONS: &str = "SnipeFX is an After Effects-class motion graphics compositor. Everything is an engine command: command_list discovers ids and params, command_run {id, params} runs them (undoable; command_batch runs several in order). Typical flow: command_run comp.new -> command_run layer.newText / layer.newSolid (returns the layer id) -> set_property / add_keyframe -> command_run effect.apply -> render_preview to look at the result. Inspect with doc_inspect, get_project, get_comp and get_layer (every property node carries its `path`, e.g. `transform/position`, `effects/#1/blurriness`). Times are seconds. In the open window (plain `mcp` while the Snipe Hub lets agents use SnipeFX) screenshot and the ui_* tools show and operate it. agent_folders names the folders files may be opened from and saved to.";
 
 // JSON-RPC error codes.
 const PARSE_ERROR: i64 = -32700;
@@ -161,9 +161,9 @@ impl McpServer {
                 Ok(json!({
                     "protocolVersion": version,
                     "capabilities": {"tools": {"listChanged": false}, "resources": {"listChanged": false, "subscribe": false}},
-                    "serverInfo": {"name": "effectcraft", "title": format!("EffectCraft ({mode})"), "version": env!("CARGO_PKG_VERSION")},
+                    "serverInfo": {"name": "snipefx", "title": format!("SnipeFX ({mode})"), "version": env!("CARGO_PKG_VERSION")},
                     "instructions": instructions,
-                    "_meta": {"effectcraftAutoSave": self.autosave_info()},
+                    "_meta": {"snipefxAutoSave": self.autosave_info()},
                 }))
             }
             "ping" => Ok(json!({})),
@@ -196,7 +196,7 @@ impl McpServer {
                 {
                     let meta = obj.entry("_meta").or_insert_with(|| json!({}));
                     if let Some(meta) = meta.as_object_mut() {
-                        meta.insert("effectcraftAutoSave".into(), self.autosave_info());
+                        meta.insert("snipefxAutoSave".into(), self.autosave_info());
                     }
                 }
                 if self.autosave.is_some()
@@ -265,8 +265,8 @@ impl McpServer {
 }
 
 /// The craft catalog resources (docs/mcp.md).
-const DOCUMENT_URI: &str = "effectcraft://document";
-const COMMANDS_URI: &str = "effectcraft://commands";
+const DOCUMENT_URI: &str = "snipefx://document";
+const COMMANDS_URI: &str = "snipefx://commands";
 
 /// Whether a request declares MCP 2026-07-28 or later in its `_meta` (a "modern" client, which
 /// negotiates per request instead of through `initialize`).

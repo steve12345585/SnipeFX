@@ -20,13 +20,13 @@
 //! profiles, and from the shared separable Gaussian (`effects::util::gauss_plane`) for soft
 //! shadows and glows. All per-pixel work is parallel (rayon).
 
-use effectcraft_color::{BlendMode, blend_pixel};
-use effectcraft_effects::Buf;
-use effectcraft_effects::util::{Plane, gauss_plane};
-use effectcraft_keyframe::{Gradient, Value};
-use effectcraft_project::styles::{self as st, style_blend_mode};
-use effectcraft_project::{Layer, PropGroup};
-use effectcraft_raster::{Image, hash_noise};
+use snipefx_color::{BlendMode, blend_pixel};
+use snipefx_effects::Buf;
+use snipefx_effects::util::{Plane, gauss_plane};
+use snipefx_keyframe::{Gradient, Value};
+use snipefx_project::styles::{self as st, style_blend_mode};
+use snipefx_project::{Layer, PropGroup};
+use snipefx_raster::{Image, hash_noise};
 use rayon::prelude::*;
 
 use crate::eval::EvalCtx;

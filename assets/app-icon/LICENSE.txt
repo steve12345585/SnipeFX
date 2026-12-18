@@ -1,13 +1,18 @@
-EffectCraft app icon (effectcraft.svg, effectcraft-small.svg and every file derived from them in
-this directory: effectcraft-1024.png, effectcraft-macos-512.png, effectcraft.icns, effectcraft.ico,
-hicolor/), and the web favicon apps/effectcraft-web/web/favicon.svg.
+SnipeFX app icon (snipefx.svg, snipefx-small.svg and every file derived from them in
+this directory: snipefx-1024.png, snipefx-macos-512.png, snipefx.icns, snipefx.ico,
+hicolor/).
 
-Original artwork made for this project by the project owner in ArtCraft, then vectorised (no
-third-party material). Licensed like the rest of EffectCraft, under either of
+Original artwork made for the Snipe suite by the project owner: a metallic "SP" monogram with
+the Snipe scope emblem, supplied as a raster master and packaged into the icon formats here.
+No third-party material. Licensed like the rest of SnipeFX, under either of
 
   * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
   * MIT license (https://opensource.org/licenses/MIT)
 
 at your option.
+
+The nightly derivatives in this directory (snipefx-nightly-*) still carry the pre-rebrand
+engraved-fox artwork pending a re-render against the new masters; the original EffectCraft
+fox artwork was made for the upstream project by its owner and is licensed the same way.
 
 Regenerate the derived files with packaging/icons.sh.

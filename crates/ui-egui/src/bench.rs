@@ -1,25 +1,25 @@
-//! UI-side everyday-operation timings for `effectcraft-cli bench --ops` (see
-//! `effectcraft_engine::perf` for the engine side): the app's first frame, and steady frames of
+//! UI-side everyday-operation timings for `snipefx-cli bench --ops` (see
+//! `snipefx_engine::perf` for the engine side): the app's first frame, and steady frames of
 //! the Timeline (scrolling a 5,000-layer comp) and the Project panel (300+ items), measured
 //! headless — layout, painting and tessellation, without a window or GPU upload.
 
-use effectcraft_engine::Session;
-use effectcraft_engine::perf::Measure;
+use snipefx_engine::Session;
+use snipefx_engine::perf::Measure;
 
-use crate::EffectcraftApp;
+use crate::SnipeFXApp;
 use crate::dock::PanelKind;
 
-/// A headless egui driver for [`EffectcraftApp`].
+/// A headless egui driver for [`SnipeFXApp`].
 pub struct Driver {
     pub ctx: egui::Context,
-    pub app: EffectcraftApp,
+    pub app: SnipeFXApp,
     frame: eframe::Frame,
     time: f64,
     size: egui::Vec2,
 }
 
 impl Driver {
-    pub fn new(app: EffectcraftApp, size: egui::Vec2) -> Driver {
+    pub fn new(app: SnipeFXApp, size: egui::Vec2) -> Driver {
         let ctx = egui::Context::default();
         crate::framework::install_headless(&ctx);
         Driver { ctx, app, frame: eframe::Frame::_new_kittest(), time: 0.0, size }
@@ -48,7 +48,7 @@ impl Driver {
     }
 
     /// Mean and max of `n` frames, calling `before` ahead of each.
-    pub fn frames(&mut self, n: usize, mut before: impl FnMut(&mut EffectcraftApp, usize)) -> (f64, f64) {
+    pub fn frames(&mut self, n: usize, mut before: impl FnMut(&mut SnipeFXApp, usize)) -> (f64, f64) {
         let (mut sum, mut max) = (0.0, 0.0f64);
         for i in 0..n {
             before(&mut self.app, i);
@@ -68,7 +68,7 @@ pub fn ui_ops(open: impl FnOnce() -> Session) -> Vec<Measure> {
     let session = open();
     let opened = t0.elapsed().as_secs_f64() * 1000.0;
     let t1 = web_time::Instant::now();
-    let app = EffectcraftApp::new(session);
+    let app = SnipeFXApp::new(session);
     let built = t1.elapsed().as_secs_f64() * 1000.0;
     let mut d = Driver::new(app, egui::vec2(1680.0, 1020.0));
     // The first pass installs the theme and fonts; the second draws the workspace.

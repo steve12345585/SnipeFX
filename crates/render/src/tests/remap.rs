@@ -1,10 +1,10 @@
 //! Time remapping and separated Position dimensions.
 
-use effectcraft_color::Label;
-use effectcraft_keyframe::{Keyframe, Value};
-use effectcraft_project::build::{self, Ids};
-use effectcraft_project::{Comp, ItemKind, LayerSource, Node, Project, Solid};
-use effectcraft_time::{FrameRate, Tick};
+use snipefx_color::Label;
+use snipefx_keyframe::{Keyframe, Value};
+use snipefx_project::build::{self, Ids};
+use snipefx_project::{Comp, ItemKind, LayerSource, Node, Project, Solid};
+use snipefx_time::{FrameRate, Tick};
 
 use crate::render_frame;
 

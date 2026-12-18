@@ -29,11 +29,11 @@ permissions:
 jobs:
   windows-arm64:
     # Intentionally tracked at @main (not SHA-pinned) so org-wide CI improvements, security fixes, and build optimizations propagate without PR churn across all craftapp repos.
-    uses: storytold/craft-common-actions/.github/workflows/windows-arm64.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/windows-arm64.yml@main
     with:
-      app-name: effectcraft
-      app-dir: EffectCraft
-      install-relative-path: Programs/ArtCraft/EffectCraft
+      app-name: snipefx
+      app-dir: SnipeFX
+      install-relative-path: Programs/Snipe/SnipeFX
       install-scope: perUser
 
   # The package job saves its dependency cache on main (2.4 GB) and the shared workflow has no input

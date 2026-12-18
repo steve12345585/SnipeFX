@@ -13,17 +13,17 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use effectcraft_geom::{Mat3, vec2};
-use effectcraft_project::{ItemId, Layer};
-use effectcraft_render::reads::{ReadFiles, ReadLog};
-use effectcraft_render::{EvalCtx, NoFootage, RenderOpts, Renderer};
-use effectcraft_time::Tick;
+use snipefx_geom::{Mat3, vec2};
+use snipefx_project::{ItemId, Layer};
+use snipefx_render::reads::{ReadFiles, ReadLog};
+use snipefx_render::{EvalCtx, NoFootage, RenderOpts, Renderer};
+use snipefx_time::Tick;
 
 /// A rendered layer buffer: straight-from-the-renderer premultiplied pixels with the layer
 /// space → buffer pixel mapping.
 #[derive(Clone)]
 struct Sampled {
-    img: Arc<effectcraft_render::Image>,
+    img: Arc<snipefx_render::Image>,
     offset: [f64; 2],
     scale: f64,
     /// Local sampling-grid pixels → the processed buffer's pixels. Shape effects are
@@ -85,7 +85,7 @@ fn render(ctx: EvalCtx, comp: ItemId, layer: &Layer, post: bool, t: f64) -> Opti
         }
     }
     let _pop = Pop;
-    let footage: &dyn effectcraft_render::FootageSource = ctx.footage.unwrap_or(&NoFootage);
+    let footage: &dyn snipefx_render::FootageSource = ctx.footage.unwrap_or(&NoFootage);
     let log = ReadLog::new();
     let mut r = Renderer::new(ctx.project, footage, RenderOpts { motion_blur: false, ..Default::default() });
     r.expr = ctx.expr;

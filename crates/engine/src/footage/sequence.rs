@@ -13,9 +13,9 @@
 
 use std::collections::HashMap;
 
-use effectcraft_project::sequence::{frame_number, missing_frame_ranges, sequence_name, split_frame_number};
-use effectcraft_project::{Footage, FootageKind};
-use effectcraft_time::FrameRate;
+use snipefx_project::sequence::{frame_number, missing_frame_ranges, sequence_name, split_frame_number};
+use snipefx_project::{Footage, FootageKind};
+use snipefx_time::FrameRate;
 
 use crate::{Importer, Services};
 

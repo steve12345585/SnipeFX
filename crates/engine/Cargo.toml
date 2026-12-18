@@ -1,6 +1,6 @@
 [package]
-name = "effectcraft-engine"
-description = "The EffectCraft engine: session, undo history, editor state and the command registry every frontend (UI, CLI, control channel, MCP) dispatches through"
+name = "snipefx-engine"
+description = "The SnipeFX engine: session, undo history, editor state and the command registry every frontend (UI, CLI, control channel, MCP) dispatches through"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -12,26 +12,26 @@ workspace = true
 [dependencies]
 craft-doc = { workspace = true }
 craft-docpath = { workspace = true }
-effectcraft-time = { workspace = true }
-effectcraft-geom = { workspace = true }
-effectcraft-color = { workspace = true }
-effectcraft-keyframe = { workspace = true }
-effectcraft-project = { workspace = true }
-effectcraft-raster = { workspace = true }
-effectcraft-path = { workspace = true }
-effectcraft-text = { workspace = true }
-effectcraft-effects = { workspace = true }
-effectcraft-render = { workspace = true }
-effectcraft-segment = { workspace = true }
-effectcraft-track = { workspace = true }
-effectcraft-model = { workspace = true }
-effectcraft-lottie = { workspace = true }
-effectcraft-interchange = { workspace = true }
-effectcraft-psd = { workspace = true }
-effectcraft-aep = { workspace = true }
+snipefx-time = { workspace = true }
+snipefx-geom = { workspace = true }
+snipefx-color = { workspace = true }
+snipefx-keyframe = { workspace = true }
+snipefx-project = { workspace = true }
+snipefx-raster = { workspace = true }
+snipefx-path = { workspace = true }
+snipefx-text = { workspace = true }
+snipefx-effects = { workspace = true }
+snipefx-render = { workspace = true }
+snipefx-segment = { workspace = true }
+snipefx-track = { workspace = true }
+snipefx-model = { workspace = true }
+snipefx-lottie = { workspace = true }
+snipefx-interchange = { workspace = true }
+snipefx-psd = { workspace = true }
+snipefx-aep = { workspace = true }
 kurbo = { workspace = true }
-effectcraft-svg = { workspace = true }
-effectcraft-pdf = { workspace = true }
+snipefx-svg = { workspace = true }
+snipefx-pdf = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = "0.10"
@@ -44,11 +44,11 @@ web-time = { workspace = true }
 exr = { workspace = true }
 
 [dev-dependencies]
-effectcraft-media = { workspace = true }
+snipefx-media = { workspace = true }
 
 # Native file identity and SAM 2 inference; browsers keep the built-in engines.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 memory-stats = { workspace = true }
 same-file = { workspace = true }
 tempfile = { workspace = true }
-effectcraft-sam2 = { workspace = true }
+snipefx-sam2 = { workspace = true }

@@ -1,5 +1,5 @@
 [package]
-name = "effectcraft-media"
+name = "snipefx-media"
 description = "Footage import: probing, stills, image sequences, video and audio via FilmCraft's pure-Rust codecs, memory-budgeted frame cache"
 version.workspace = true
 edition.workspace = true
@@ -12,15 +12,15 @@ workspace = true
 [dependencies]
 craft-doc = { workspace = true, features = ["pcraft-pixels"] }
 craft-docpath = { workspace = true }
-effectcraft-time = { workspace = true }
-effectcraft-color = { workspace = true }
-effectcraft-project = { workspace = true }
-effectcraft-raster = { workspace = true }
-effectcraft-render = { workspace = true }
-effectcraft-psd = { workspace = true }
-effectcraft-svg = { workspace = true }
-effectcraft-pdf = { workspace = true }
-effectcraft-model = { workspace = true }
+snipefx-time = { workspace = true }
+snipefx-color = { workspace = true }
+snipefx-project = { workspace = true }
+snipefx-raster = { workspace = true }
+snipefx-render = { workspace = true }
+snipefx-psd = { workspace = true }
+snipefx-svg = { workspace = true }
+snipefx-pdf = { workspace = true }
+snipefx-model = { workspace = true }
 filmcraft-codecs = { workspace = true }
 filmcraft-media = { workspace = true }
 craft-dpx = { workspace = true }
@@ -49,8 +49,8 @@ exr = { workspace = true }
 # Writes the animated GIFs of the tests.
 gif = { workspace = true }
 tempfile = { workspace = true }
-# (tests render comps that read layers through effects; already a dependency of effectcraft-render)
-effectcraft-effects = { workspace = true }
+# (tests render comps that read layers through effects; already a dependency of snipefx-render)
+snipefx-effects = { workspace = true }
 # Pure-Rust AAC and FLAC fixture encoding.
 craft-audio = { workspace = true, features = ["aac-encode", "flac-encode"] }
 # APV import parity fixtures use the existing shared encoder.

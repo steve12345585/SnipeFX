@@ -11,13 +11,13 @@ use std::sync::Arc;
 
 use crate::support::out_dir;
 use craft_media::isobmff::{AvcConfig, Brand, Mp4Writer, SampleEntry, TrackConfig, WriteSample, WriterOptions};
-use effectcraft_color::Label;
-use effectcraft_export::render_queue::{OutputFormat, OutputModule, RenderSettings, TimeSpan};
-use effectcraft_export::{Job, export};
-use effectcraft_media::MediaPool;
-use effectcraft_project::{Comp, Footage, ItemKind, LayerSource, Project, build};
-use effectcraft_raster::Image;
-use effectcraft_time::{FrameRate, Tick};
+use snipefx_color::Label;
+use snipefx_export::render_queue::{OutputFormat, OutputModule, RenderSettings, TimeSpan};
+use snipefx_export::{Job, export};
+use snipefx_media::MediaPool;
+use snipefx_project::{Comp, Footage, ItemKind, LayerSource, Project, build};
+use snipefx_raster::Image;
+use snipefx_time::{FrameRate, Tick};
 
 const W: u32 = 128;
 const H: u32 = 32;
@@ -76,7 +76,7 @@ fn frames_of(f: &Footage) -> Vec<u32> {
 /// Import `path`, make a comp from it as New Comp from Selection does (the footage's size, rate
 /// and duration), render it to H.264 and return the output's footage.
 fn comp_from_footage(path: &Path, out: &Path) -> Footage {
-    let footage = effectcraft_media::probe(path).expect("probe");
+    let footage = snipefx_media::probe(path).expect("probe");
     let mut p = Project::default();
     let fid = p.add_item("clip.mp4", Label::Aqua, None, ItemKind::Footage(footage.clone()));
     let rate = p.item(fid).and_then(|it| it.frame_rate()).expect("a movie has a rate");
@@ -102,7 +102,7 @@ fn comp_from_footage(path: &Path, out: &Path) -> Footage {
     };
     let r = export(&job, &mut |_| true).expect("export");
     assert_eq!(r.frames as i64, frame_count(&footage), "the render has the footage's frames");
-    effectcraft_media::probe(out).expect("probe the render")
+    snipefx_media::probe(out).expect("probe the render")
 }
 
 #[test]
@@ -111,10 +111,10 @@ fn millisecond_rounded_footage_keeps_its_rate_through_comp_and_render() {
     for (rate, frames) in [(FrameRate::FPS_30, 30), (FrameRate::FPS_60, 60)] {
         let path = d.join(format!("ms-{}.mp4", rate.num));
         write_movie(&path, &ms_rounded(rate, frames));
-        let f = effectcraft_media::probe(&path).expect("probe");
+        let f = snipefx_media::probe(&path).expect("probe");
         assert_eq!((f.frame_rate, frame_count(&f)), (rate, frames), "{rate:?} footage");
         let bytes: Arc<[u8]> = std::fs::read(&path).expect("read").into();
-        let from_bytes = effectcraft_media::probe_bytes(&path.to_string_lossy(), bytes).expect("probe bytes");
+        let from_bytes = snipefx_media::probe_bytes(&path.to_string_lossy(), bytes).expect("probe bytes");
         assert_eq!(from_bytes.frame_rate, rate, "{rate:?} footage read from memory");
         let all: Vec<u32> = (0..frames as u32).collect();
         assert_eq!(frames_of(&f), all, "{rate:?} footage: each source frame once");
@@ -132,11 +132,11 @@ fn ntsc_and_variable_rate_footage_is_not_pulled_to_a_round_rate() {
     for rate in [FrameRate::FPS_23_976, FrameRate::FPS_29_97, FrameRate::FPS_59_94] {
         let path = d.join(format!("ms-{}.mp4", rate.num));
         write_movie(&path, &ms_rounded(rate, 60));
-        assert_eq!(effectcraft_media::probe(&path).expect("probe").frame_rate, rate);
+        assert_eq!(snipefx_media::probe(&path).expect("probe").frame_rate, rate);
     }
     // Frames of 40, 45 and 50 ms: the reader's median (45 ms, 22.2 fps) stands.
     let path = d.join("variable.mp4");
     write_movie(&path, &[40, 45, 50].repeat(20));
-    let f = effectcraft_media::probe(&path).expect("probe");
+    let f = snipefx_media::probe(&path).expect("probe");
     assert!(!FrameRate::COMMON.contains(&f.frame_rate) && (f.frame_rate.as_f64() - 1000.0 / 45.0).abs() < 0.01, "{:?}", f.frame_rate);
 }

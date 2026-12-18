@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=SnipeFX
+GenericName=Motion Graphics Editor
+Comment=Motion graphics and visual effects compositor
+Exec=snipefx %F
+TryExec=snipefx
+Icon=com.snipebrowser.snipefx
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.snipebrowser.snipefx
+Categories=AudioVideo;Video;Graphics;2DGraphics;
+Keywords=motion;graphics;animation;compositor;effects;keyframe;vfx;

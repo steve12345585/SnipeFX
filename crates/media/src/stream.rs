@@ -10,8 +10,8 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use effectcraft_render::reads::FileStamp;
-use effectcraft_time::Tick;
+use snipefx_render::reads::FileStamp;
+use snipefx_time::Tick;
 
 use crate::{MediaError, Result};
 

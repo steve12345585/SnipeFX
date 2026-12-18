@@ -4,12 +4,12 @@
 //! frames whose fields were mixed by Resize write no `fiel`.
 
 use craft_media::isobmff::{FieldInfo, TrackKind};
-use effectcraft_color::Label;
-use effectcraft_export::render_queue::{Crop, FieldRender, OutputFormat, OutputModule, RenderSettings, Resize, ResizeQuality, TimeSpan};
-use effectcraft_export::{Job, export};
-use effectcraft_project::{Comp, ItemKind, LayerSource, Project, Solid, build};
-use effectcraft_render::NoFootage;
-use effectcraft_time::{FrameRate, Tick};
+use snipefx_color::Label;
+use snipefx_export::render_queue::{Crop, FieldRender, OutputFormat, OutputModule, RenderSettings, Resize, ResizeQuality, TimeSpan};
+use snipefx_export::{Job, export};
+use snipefx_project::{Comp, ItemKind, LayerSource, Project, Solid, build};
+use snipefx_render::NoFootage;
+use snipefx_time::{FrameRate, Tick};
 
 use crate::support::out_dir;
 

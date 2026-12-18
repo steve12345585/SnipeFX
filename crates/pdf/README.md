@@ -1,8 +1,8 @@
-# effectcraft-pdf
+# snipefx-pdf
 
 Vector footage from PDF files, PDF-compatible Adobe Illustrator files (`.ai`, which are PDF
 documents) and Encapsulated PostScript (`.eps`). Files parse into the same render tree as SVG
-(`effectcraft_svg::Doc`), so they rasterise at any scale (Continuously Rasterize), convert to shape
+(`snipefx_svg::Doc`), so they rasterise at any scale (Continuously Rasterize), convert to shape
 layers (Layer ▸ Create ▸ Create Shapes from Vector Layer) and import as compositions with one
 layer per file layer (File ▸ Import ▸ Composition). Composition - Retain Layer Sizes uses each
 layer's artwork bounds and keeps its placement on the page. Images keep their rectangular bounds;
@@ -149,9 +149,9 @@ ffmpeg elsewhere) to check the code tables against an independent implementation
 
 The workspace pins `craft-pdf` to `craft-libs` Git revision
 `091863e4a615f38743bfd5d6dc62a2e8f37cd5d5`, with `default-features = false` and only the explicit `read`
-feature; `effectcraft-pdf` adds `fonts`, which has no dependencies and brings only the single-byte
+feature; `snipefx-pdf` adds `fonts`, which has no dependencies and brings only the single-byte
 encoding tables and the Standard-14 font metrics. This excludes the backend's bundled fonts and
-Adobe CMaps and preserves EffectCraft's font and asset policies. The shared parser does not change the supported drawing operators,
+Adobe CMaps and preserves SnipeFX's font and asset policies. The shared parser does not change the supported drawing operators,
 image codecs, continuously rasterized SVG tree, editable shapes, or EPS interpreter.
 This revision removes an unchecked lazy-array read and preserves later values and pages after
 sign-only numeric entries; the app exercises those inputs through its object adapter, public
@@ -159,7 +159,7 @@ page parser and rasterizer on native and WASM targets. It also bounds xref, obje
 graphics-state work, reads the full `/W[0]` xref type width, and caps JBIG2 segment references
 and bitmap allocation.
 
-The root Cargo patch pins Hayro-syntax and Hayro-jbig2 to the same `storytold/craft-libs` revision. `cargo xtask pdf-deps` checks this graph and refuses
+The root Cargo patch pins Hayro-syntax and Hayro-jbig2 to the same `steve12345585/snipe-libs` revision. `cargo xtask pdf-deps` checks this graph and refuses
 an enabled Hayro interpreter, rasterizer or CMap dependency. The shared revision must be
 published before a fresh app checkout can resolve it; no sibling checkout is required.
 
@@ -171,9 +171,9 @@ partial state. These limits are not an overall process-memory or execution-time 
 WASM aborts and process-wide allocation failures cannot be caught. Missing or repaired objects
 are reported rather than silently presented as a complete import.
 
-The shared parser receives EffectCraft's existing ordinary object/xref stream limit at open:
+The shared parser receives SnipeFX's existing ordinary object/xref stream limit at open:
 256 MiB on 64-bit targets and 64 MiB on 32-bit targets, including WASM. Immutable document
 limits apply during normal parsing, initial xrefs, fallback and repair. Malformed object-stream
 compatibility recovery also obeys that limit and the adapter's remaining retained-data budget.
-Content/image filter decoding still uses EffectCraft's existing bounded filter chain; the
+Content/image filter decoding still uses SnipeFX's existing bounded filter chain; the
 retained-data cap is not a bound on every parser cache or temporary allocation.

@@ -1,0 +1,30 @@
+[package]
+name = "snipefx-cli"
+description = "SnipeFX headless CLI: render frames and sequences, run commands, MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "snipefx-cli"
+path = "src/main.rs"
+
+[dependencies]
+snipefx-engine = { workspace = true }
+snipefx-host = { workspace = true }
+snipefx-automation = { workspace = true }
+# `mcp`'s closed-app choice and the launcher of the desktop app beside the CLI.
+craft-control = { workspace = true, features = ["agents"] }
+snipefx-ui-egui = { workspace = true }
+snipefx-render = { workspace = true }
+snipefx-gpu = { workspace = true }
+snipefx-time = { workspace = true }
+snipefx-track = { workspace = true }
+snipefx-segment = { workspace = true }
+snipefx-sam2 = { workspace = true }
+serde_json = { workspace = true }
+image = { workspace = true }
+cpu-time = "1"

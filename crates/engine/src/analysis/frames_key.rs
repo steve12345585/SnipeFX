@@ -21,13 +21,13 @@
 use std::collections::HashSet;
 use std::fmt::Write as _;
 
-use effectcraft_keyframe::{Ease, FeatherPoint, Gradient, Interp, Keyframe, ShapePath, Value};
-use effectcraft_project::{
+use snipefx_keyframe::{Ease, FeatherPoint, Gradient, Interp, Keyframe, ShapePath, Value};
+use snipefx_project::{
     AlphaMode, CineonSettings, CineonUnits, Comp, Expression, FeatherFalloff, FieldOrder, Footage, FootageKind, GroupKind, ItemId, ItemKind, Layer,
     LayerSource, LightKind, Marker, MaskMode, MaskMotionBlur, Node, PrimitiveKind, Project, PropGroup, Property, Solid, SourceLayer, Switches, TrackMatte, Uid,
     essential, styles::GlobalLight,
 };
-use effectcraft_time::{FrameRate, Tick};
+use snipefx_time::{FrameRate, Tick};
 
 pub(crate) mod legacy;
 

@@ -1,12 +1,12 @@
 //! Nested compositions: Preserve frame rate when nested or in render queue, Preserve resolution
 //! when nested.
 
-use effectcraft_color::Label;
-use effectcraft_keyframe::{Keyframe, Value};
-use effectcraft_project::build;
-use effectcraft_project::render_queue::RenderSettings;
-use effectcraft_project::{Comp, ItemId, ItemKind, LayerSource, Project, Solid};
-use effectcraft_time::{FrameRate, Tick};
+use snipefx_color::Label;
+use snipefx_keyframe::{Keyframe, Value};
+use snipefx_project::build;
+use snipefx_project::render_queue::RenderSettings;
+use snipefx_project::{Comp, ItemId, ItemKind, LayerSource, Project, Solid};
+use snipefx_time::{FrameRate, Tick};
 
 use crate::render_frame;
 
