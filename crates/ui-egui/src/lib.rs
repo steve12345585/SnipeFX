@@ -15,6 +15,15 @@ pub(crate) mod a11y;
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.snipebrowser.snipefx.png")),
     accent: Some([0xe0, 0x36, 0x8f]),
+    id: "snipefx",
+    name: "SnipeFX",
+    tagline: "Motion graphics and visual effects",
+    repo: "steve12345585/SnipeFX",
+    former_ids: &["effectcraft"],
+    former_names: &["EffectCraft"],
+    developer: "Snipe Group Limited",
+    bundle_id_override: Some("com.snipebrowser.snipefx"),
+
     ..craft_update::suite::EFFECTCRAFT
 };
 

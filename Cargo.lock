@@ -7360,7 +7360,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "chrono",
  "cpal",
@@ -7396,7 +7396,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-aep"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-aep",
  "craft-cms",
@@ -7414,7 +7414,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-automation"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "chrono",
  "craft-automation",
@@ -7433,7 +7433,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-cli"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "cpu-time",
  "craft-control",
@@ -7453,14 +7453,14 @@ dependencies = [
 
 [[package]]
 name = "snipefx-color"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "snipefx-effects"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "chrono",
  "craft-cms",
@@ -7479,7 +7479,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-engine"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "chrono",
  "craft-doc",
@@ -7522,7 +7522,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-export"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-audio 0.1.0 (git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48)",
  "craft-exr 0.1.0 (git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48)",
@@ -7550,7 +7550,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-expr"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "boa_engine",
  "serde_json",
@@ -7567,7 +7567,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-geom"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "proptest",
  "serde",
@@ -7575,7 +7575,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-gpu"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "bytemuck",
  "js-sys",
@@ -7598,7 +7598,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-helper-host"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "bytemuck",
  "log",
@@ -7609,7 +7609,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-host"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-vectorcraft-format",
  "exr",
@@ -7637,7 +7637,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-interchange"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-timeline 0.1.0 (git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48)",
  "filmcraft-geom",
@@ -7655,7 +7655,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-keyframe"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "proptest",
  "serde",
@@ -7667,7 +7667,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-lottie"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-docpath",
  "craft-lottie",
@@ -7686,7 +7686,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-media"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-audio 0.1.0 (git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48)",
  "craft-color 0.1.0 (git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48)",
@@ -7728,7 +7728,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-model"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-mesh",
  "image",
@@ -7740,7 +7740,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-path"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "kurbo",
  "linesweeper",
@@ -7753,7 +7753,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-pdf"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-doc",
  "craft-pdf",
@@ -7774,7 +7774,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-plugin"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "serde_json",
  "snipefx-effects",
@@ -7785,7 +7785,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-project"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-ecproj-format",
  "serde",
@@ -7799,7 +7799,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-psd"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-codepage",
  "craft-psd 0.1.0 (git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48)",
@@ -7808,7 +7808,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-raster"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-exr 0.1.0 (git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48)",
  "rayon",
@@ -7819,7 +7819,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-render"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-texture",
  "half",
@@ -7844,7 +7844,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-sam2"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "bytemuck",
  "candle-core",
@@ -7859,7 +7859,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-script"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "boa_engine",
  "serde_json",
@@ -7878,7 +7878,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-segment"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "miniz_oxide 0.9.1",
  "ndarray",
@@ -7888,7 +7888,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-svg"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-svg",
  "kurbo",
@@ -7902,7 +7902,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-text"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "harfrust 0.12.0",
  "kurbo",
@@ -7914,7 +7914,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-time"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "proptest",
  "serde",
@@ -7922,7 +7922,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-track"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "craft-mime",
  "rayon",
@@ -7936,7 +7936,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-ui-egui"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "bytemuck",
  "chrono",
@@ -7984,7 +7984,7 @@ dependencies = [
 
 [[package]]
 name = "snipefx-web"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "crc32fast",
  "eframe",
@@ -10334,7 +10334,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.26.3"
+version = "0.26.4"
 dependencies = [
  "chrono",
  "pkg-config",
@@ -10689,4 +10689,3 @@ dependencies = [
  "syn 3.0.10",
  "winnow",
 ]
-
